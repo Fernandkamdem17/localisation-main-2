@@ -1,15 +1,10 @@
-@extends('actors::components.layouts.master')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl">{{ __('Liste Acteurs') }}</h2>
+    </x-slot>
 
-@section('title')
-    Esperantos-Acteurs
-@endsection
-
-@section('content')
-    <div class="container">
+    <div class="container p-5">
         <div class="row mb-2 align-items-center">
-            <div class="col-12 col-md-10 mb-2 mb-md-0">
-                <h2>Liste des acteurs</h2>
-            </div>
 
             <div class="col-12 col-md-2 text-md-end">
                 <a href="{{route('actors.create')}}" class="btn btn-success rounded-pill w-100 w-md-auto">
@@ -90,4 +85,4 @@
 
         </div>
     </div>
-@endsection
+</x-app-layout>

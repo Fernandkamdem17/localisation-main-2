@@ -11,10 +11,11 @@ class ActorsShipmentsController extends Controller
     public function historic(Request $request)
     {
         $shipmentId = $request->input('shipment_id');
+        $tracking_number=$request->input('tracking_number');
 
         $historics = ActorShipment::where('shipment_id', $shipmentId)->get();
 
-        return view('historic', compact('historics'));
+        return view('historic', compact('historics', 'tracking_number'));
     }
 
     public function store(Request $request)

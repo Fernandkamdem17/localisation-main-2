@@ -1,16 +1,9 @@
-@extends('actors::components.layouts.master')
-
-@section('title')
-    Esperantos-Ajouter
-@endsection
-
-@section('content')
-        <div class="container ">
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl">{{ __('Ajouter un client') }}</h2>
+    </x-slot>
+        <div class="container p-5">
             <div class="row mb-2 align-items-center">
-                <div class="col-12 col-md-10 mb-2 mb-md-0">
-                    <h2>Ajouter un client</h2>
-                </div>
-
                 <div class="col-12 col-md-2 text-md-end">
                     <a href="{{route('customers.index')}}" class="btn btn-primary rounded-pill w-100 w-md-auto">
                         Liste des clients
@@ -112,4 +105,4 @@
             }
         });
     </script>
-@endsection
+</x-app-layout>

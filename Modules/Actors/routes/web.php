@@ -7,6 +7,7 @@ use Modules\Customers\Http\Controllers\RegisteredCustomerController;
 
 Route::middleware(['auth', 'verified.actor'])->group(function () {
     Route::patch('/actors/restore/{actor}', [ActorsController::class, 'restore'])->name('actors.restore');
+    Route::get('/actors/myattributions/', [ActorsController::class, 'show_attributions_list'])->name('actors.show_attributions_list');
     Route::resource('actors', ActorsController::class)->names('actors');
     Route::get('/dasboard', [ActorsController::class, 'show_dashboard'])->name('actors.dashboard');
 });

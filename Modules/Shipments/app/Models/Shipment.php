@@ -17,6 +17,7 @@ class Shipment extends Model
     /**
      * The attributes that are mass assignable.
      */
+    
     protected $fillable = [
         'customer_id',
         'tracking_number',
@@ -42,8 +43,20 @@ class Shipment extends Model
         return $this->belongsTo((Customer::class));
     }
 
-    public function actors(){
+    public function actors()
+    {
         return $this->belongsToMany(Actor::class, 'actor_shipment')->withPivot('attribution_date', 'comment');
+    }
+
+    // Retourne les coordonnées GPS du client sous forme de tableau
+    public function clientCoords()
+    {
+        $coords = json_decode($this->customer->gps_coordinates ?? '{}', true);
+
+        return [
+            'lat' => $coords['latitude'] ?? 0,
+            'lng' => $coords['longitude'] ?? 0,
+        ];
     }
 
     // protected static function newFactory(): ShipmentFactory

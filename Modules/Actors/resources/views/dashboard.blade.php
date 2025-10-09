@@ -1,9 +1,9 @@
-@extends('actors::components.layouts.master')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl">{{ __('Tableau de bord') }}</h2>
+    </x-slot>
 
-@section('title')
-    Esperantos-Acteurs
-@endsection
-
-@section('content')
-    My Dashboard
-@endsection
+    <div class="container p-5">
+        My dashboard {{Auth::user()->username}}
+    </div>
+</x-app-layout>

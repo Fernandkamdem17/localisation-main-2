@@ -27,6 +27,11 @@
                         <a class="nav-link" href="{{route('shipments.index')}}">Expéditions</a>
                     </li>
                 @endif
+                @if (auth()->user()->hasRole('actor'))
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{route('actors.show_attributions_list')}}">Mes attributions</a>
+                    </li>
+                @endif  
             </ul>
 
             <!-- Dropdown utilisateur droite -->

@@ -1,9 +1,11 @@
-@extends('actors::components.layouts.master')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl">{{ __('Modifier un acteur') }}</h2>
+    </x-slot>
 
-@section('title')
-    Esperantos-Mettre à jour
-@endsection
-
-@section('content')
-    Modifier un acteur
-@endsection
+    <div class="container p-5">
+        <p>
+            Modifier un acteur
+        </p>
+    </div>
+</x-app-layout>

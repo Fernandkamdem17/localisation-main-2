@@ -5,6 +5,7 @@ namespace Modules\Actors\Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Modules\Actors\Models\Actor;
+use Illuminate\Support\Str;
 
 class ActorsDatabaseSeeder extends Seeder
 {
@@ -39,29 +40,29 @@ class ActorsDatabaseSeeder extends Seeder
 
 
 
+        $functions = ['chauffeur', 'coursier'];
 
+        for ($i = 2; $i <= 11; $i++) {
+            // Création de l'utilisateur
+            $user = User::create([
+                'username' => 'actor' . $i,
+                'password' => 'password',
+            ]);
 
-        /** Acteur 2 & User2 **/
-        $user2 = User::create(
-            [
-                'username' => 'actor2',
-                'password' => 'password'
-            ]
-        );
-        $user2->assignRole('actor');
+            $user->assignRole('actor');
 
-        Actor::create(
-            [
-                'user_id' => $user2->id,
-                'first_name' => 'actor2',
-                'last_name' => 'actor2',
-                'email' => 'actor2@email.com',
-                'phone' => '6568974520',
-                'function' => 'coursier',
-                'slug' => 'actor2-63256',
-                'email_verified_at' => now()
-            ]
-        );
+            // Création de l'acteur associé
+            Actor::create([
+                'user_id' => $user->id,
+                'first_name' => 'Actor' . $i,
+                'last_name' => 'Lastname' . $i,
+                'email' => 'actor' . $i . '@email.com',
+                'phone' => '65689745' . str_pad($i, 2, '0', STR_PAD_LEFT),
+                'function' => $functions[array_rand($functions)],
+                'slug' => 'actor' . $i . '-' . Str::random(5),
+                'email_verified_at' => now(),
+            ]);
+        }
         // $this->call([]);
     }
 }

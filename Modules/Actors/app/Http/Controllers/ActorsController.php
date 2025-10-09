@@ -2,16 +2,20 @@
 
 namespace Modules\Actors\Http\Controllers;
 
+use App\Events\LocationUpdated;
 use App\Http\Controllers\Controller;
 use App\Mail\VerificationCodeMail;
+use App\Models\ActorShipment;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Modules\Actors\Models\Actor;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
+use Modules\Shipments\Models\Shipment;
 
 class ActorsController extends Controller
 {
@@ -115,7 +119,8 @@ class ActorsController extends Controller
     {
         $actor = Actor::withTrashed()->findOrFail($id);
         $actor->restore();
-        $actor->user?->restore();
+        $user = $actor->user()->withTrashed()->first();
+        $user?->restore();
         return redirect()->route('actors.index')->with('success', 'Acteur restauré avec succès');
     }
 
@@ -125,5 +130,15 @@ class ActorsController extends Controller
     public function show_dashboard()
     {
         return view('actors::dashboard');
+    }
+
+
+
+
+    public function show_attributions_list()
+    {
+        $id = Auth::user()->actor->id;
+        $attributions = ActorShipment::where('actor_id', $id)->get();
+        return view('actors::attributions-list', compact('attributions'));
     }
 }

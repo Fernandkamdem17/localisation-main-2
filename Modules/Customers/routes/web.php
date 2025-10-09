@@ -6,6 +6,7 @@ use Modules\Customers\Http\Controllers\RegisteredCustomerController;
 use Modules\Customers\Http\Controllers\VerificationEmailCodeController;
 
 Route::middleware(['auth', 'verified.actor'])->group(function () {
+    Route::patch('/customers/restore/{customer}', [CustomersController::class, 'restore'])->name('customers.restore');
     Route::resource('customers', CustomersController::class)->names('customers');
 });
 

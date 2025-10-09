@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\Actors\Models\Actor;
+use Modules\Shipments\Models\Shipment;
 
 class ActorShipment extends Model
 {
@@ -12,4 +14,14 @@ class ActorShipment extends Model
         'attribution_date',
         'comment'
     ];
+
+    public function shipment()
+    {
+        return $this->belongsTo(Shipment::class);
+    }
+
+    public function actor()
+    {
+        return $this->belongsTo(Actor::class);
+    }
 }

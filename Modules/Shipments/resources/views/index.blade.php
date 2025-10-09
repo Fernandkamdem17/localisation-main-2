@@ -1,16 +1,9 @@
-@extends('actors::components.layouts.master')
-
-@section('title')
-    Esperantos-Expéditions
-@endsection
-
-@section('content')
-    <div class="container">
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl">{{ __('Liste des expéditions') }}</h2>
+    </x-slot>
+    <div class="container p-5">
         <div class="row mb-2 align-items-center">
-            <div class="col-12 col-md-10 mb-2 mb-md-0">
-                <h2>Liste des expéditions</h2>
-            </div>
-
             <div class="col-12 col-md-2 text-md-end">
                 <a href="{{route('shipments.create')}}" class="btn btn-success rounded-pill w-100 w-md-auto">
                      Ajouter
@@ -82,6 +75,7 @@
                                         <form action="{{ route('actor-shipments.historic') }}" method="POST" class="d-inline">
                                             @csrf
                                             <input type="hidden" name="shipment_id" value="{{ $shipment->id }}">
+                                            <input type="hidden" name="tracking_number" value="{{ $shipment->tracking_number }}">
                                             <button type="submit" class="btn btn-sm btn-secondary" title="Historique">
                                                 <i class="bi bi-clock-history"></i>
                                             </button>
@@ -135,4 +129,4 @@
 
         </div>
     </div>
-@endsection
+</x-app-layout>

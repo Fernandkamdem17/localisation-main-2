@@ -1,18 +1,10 @@
-@extends('customers::components.layouts.master')
-
-@section('title')
-    Esperantos-Expéditions
-@endsection
-
-@section('content')
-    <div class="container">
-        <div class="row mb-2 align-items-center">
-            <div class="col-12 col-md-10 mb-2 mb-md-0">
-                <h2>Mes expéditions</h2>
-            </div>
-        </div>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl">{{ __('Mes expéditions') }}</h2>
+    </x-slot>
 
 
+    <div class="container p-5">
         <div class="row">
            @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -53,7 +45,7 @@
                                     {{-- <td scope="col">{{$myShipment->description}}</td> --}}
                                     <td scope="col">
                                         @php
-                                            $statusClass = match($shipment->status) {
+                                            $statusClass = match($myShipment->status) {
                                                 'pending' => 'secondary',
                                                 'in_transit' => 'primary',
                                                 'out_for_delivery' => 'info',
@@ -63,12 +55,12 @@
                                             };
                                         @endphp
                                         <span class="badge bg-{{ $statusClass }}">
-                                            {{ ucfirst(str_replace('_', ' ', $shipment->status)) }}
+                                            {{ ucfirst(str_replace('_', ' ', $myShipment->status)) }}
                                         </span>
                                     </td>
                                     <td scope="col">
-                                        <a href="#" class="btn btn-sm btn-primary">
-                                            suivre le livreur
+                                        <a href="{{ route('tracking.show', $myShipment->tracking_number) }}" class="btn btn-primary">
+                                            Suivre le livreur
                                         </a>
                                     </td>
                                 </tr>
@@ -84,4 +76,4 @@
 
         </div>
     </div>
-@endsection
+</x-app-layout>

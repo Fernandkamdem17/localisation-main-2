@@ -20,7 +20,7 @@ class CustomersController extends Controller
      */
     public function index()
     {
-        $customers = Customer::whereNotNull('email_verified_at')->get();
+        $customers = Customer::withTrashed()->whereNotNull('email_verified_at')->get();
         return view('customers::index', compact('customers'));
     }
 
@@ -110,10 +110,19 @@ class CustomersController extends Controller
      */
     public function destroy(Customer $customer)
     {
-        $customer->user->delete();
-        return redirect()->route('customers.index')->with('success', 'client supprimé avec success');
+        $customer->delete();
+        $customer->user?->delete();
+        return redirect()->route('customers.index')->with('success', 'Client supprimé avec succès');
     }
 
+    public function restore($id)
+    {
+        $customer = Customer::withTrashed()->findOrFail($id);
+        $customer->restore();
+        $user = $customer->user()->withTrashed()->first();
+        $user?->restore();
+        return redirect()->route('customers.index')->with('success', 'Client restauré avec succès');
+    }
 
     public function show_dashboard()
     {

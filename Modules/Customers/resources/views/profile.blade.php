@@ -1,22 +1,8 @@
-@extends('customers::components.layouts.master')
-
-@section('title')
-    Esperantos-Clients
-@endsection
-
-@section('content')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl">{{ __('Mon profil') }}</h2>
+    </x-slot>
     <div class="container ">
-        <div class="row mb-2 align-items-center">
-            <div class="col-12 col-md-10 mb-2 mb-md-0">
-                <h2>Mofifier mon profil</h2>
-            </div>
-
-            <div class="col-12 col-md-2 text-md-end">
-                <a href="{{route('customer.dashboard')}}" class="btn btn-danger rounded-pill w-100 w-md-auto">
-                    Annuler
-                </a>
-            </div>
-        </div>
         <div class="row justify-content-center">
             <div class="col-12 col-md-8">
                 <form action="{{route('customer.update.profile', ['customer'=>$customer])}}" method="POST">
@@ -80,7 +66,7 @@
                     </div>
                     <div class="mb-3">
                         <button type="submit" class="float-end btn btn-success ">Modifier</button>
-                        <a href="{{route('customers.index')}}" type="submit" class="btn btn-secondary">Annuler</a>
+                        <a href="{{route('customer.dashboard')}}" type="submit" class="btn btn-secondary">Annuler</a>
                     </div>
                 </form>
         </div>
@@ -113,4 +99,4 @@
             }
         });
     </script>
-@endsection
+</x-app-layout>
